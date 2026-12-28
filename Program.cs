@@ -10,8 +10,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 // The MVC app connects to the Dashboard on its own: its launchSettings.json
 // sets OTEL_EXPORTER_OTLP_ENDPOINT to the Dashboard OTLP endpoint
 // (http://localhost:18890, pinned in Application.AppHost's
-// launchSettings.json), so the independently running MVC app delivers its
-// traces, metrics and Serilog logs to the Dashboard without being
+// launchSettings.json), so the independently running MVC app delivers its// traces, metrics and Serilog logs to the Dashboard without being
 // orchestrated by this AppHost. OTLP uses http/protobuf because Aspire 17
 // pins the Dashboard's OTLP HTTP endpoint but generates its OTLP gRPC
 // endpoint dynamically.
@@ -22,5 +21,10 @@ var builder = DistributedApplication.CreateBuilder(args);
 // Telemetry does not require registration — the MVC service appears in the
 // Dashboard's structured logs, traces and metrics pages by its OTLP
 // resource service name (OTEL_SERVICE_NAME=CoreMVCClean).
+//
+// The Dashboard frontend URL is also pinned (applicationUrl in
+// launchSettings.json -> http://localhost:18888) with launchBrowser/launchUrl
+// set to the same address, so every run serves the Dashboard on a fixed
+// port and opens the browser there automatically.
 
 builder.Build().Run();
